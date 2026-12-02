@@ -4,8 +4,7 @@ import readAsInput
 
 const val ROUTE = "roygbvroygbv"
 
-fun main() {
-    val program = readAsInput(2).single()
+fun count(program: String): Int {
     var point = 'r'
     var trip = 0
     for (next in program) {
@@ -14,5 +13,11 @@ fun main() {
         trip += dist
         point = next
     }
+    return trip
+}
+
+fun main() {
+    val program = readAsInput(2).single()
+    val trip = count(program)
     println(trip)
 }
