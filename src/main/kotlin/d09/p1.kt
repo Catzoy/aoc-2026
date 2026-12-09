@@ -64,55 +64,55 @@ fun main() {
         }
 
         val next = when {
-            !canMoveLeft(left) &&
-                    !canMoveTop(top) -> 'F'
+            !canMoveLeft(left)
+                    && !canMoveTop(top) -> 'F'
 
-            !canMoveLeft(left) &&
-                    !canMoveBottom(bottom) -> 'L'
+            !canMoveLeft(left)
+                    && !canMoveBottom(bottom) -> 'L'
 
-            !canMoveRight(right) &&
-                    !canMoveTop(top) -> '7'
+            !canMoveRight(right)
+                    && !canMoveTop(top) -> '7'
 
-            !canMoveRight(right) &&
-                    !canMoveBottom(bottom) -> 'J'
+            !canMoveRight(right)
+                    && !canMoveBottom(bottom) -> 'J'
 
-            canMoveRight(right, strict = true) &&
-                    canMoveLeft(left, strict = true) -> '-'
+            canMoveRight(right, strict = true)
+                    && canMoveLeft(left, strict = true) -> '-'
 
-            canMoveTop(top, strict = true) &&
-                    canMoveBottom(bottom, strict = true) -> '|'
+            canMoveTop(top, strict = true)
+                    && canMoveBottom(bottom, strict = true) -> '|'
 
-            canMoveRight(right, strict = true) &&
-                    (canMoveBottom(bottom, strict = true) ||
-                            (!canMoveLeft(left) && !canMoveTop(top))) -> 'F'
+            canMoveRight(right, strict = true)
+                    && (canMoveBottom(bottom, strict = true)
+                    || (!canMoveLeft(left) && !canMoveTop(top))) -> 'F'
 
-            canMoveLeft(left, strict = true) &&
-                    (canMoveBottom(bottom, strict = true) ||
-                            (!canMoveTop(top) && !canMoveTop(right))) -> '7'
+            canMoveLeft(left, strict = true)
+                    && (canMoveBottom(bottom, strict = true)
+                    || (!canMoveTop(top) && !canMoveTop(right))) -> '7'
 
-            canMoveLeft(left, strict = true) &&
-                    (canMoveTop(top, strict = true) ||
-                            (!canMoveBottom(bottom) && !canMoveRight(right))) -> 'J'
+            canMoveLeft(left, strict = true)
+                    && (canMoveTop(top, strict = true)
+                    || (!canMoveBottom(bottom) && !canMoveRight(right))) -> 'J'
 
-            canMoveRight(right, strict = true) &&
-                    (canMoveTop(top, strict = true) ||
-                            (!canMoveLeft(left) && !canMoveBottom(bottom))) -> 'L'
+            canMoveRight(right, strict = true)
+                    && (canMoveTop(top, strict = true)
+                    || (!canMoveLeft(left) && !canMoveBottom(bottom))) -> 'L'
 
             (canMoveTop(top, strict = true) || canMoveBottom(bottom, strict = true))
                     && !canMoveRight(right)
                     && !canMoveLeft(left) -> '|'
 
-            !canMoveRight(right) &&
-                    !canMoveLeft(left) &&
-                    (canMoveTop(top) && canMoveBottom(bottom)) -> '|'
+            !canMoveRight(right)
+                    && !canMoveLeft(left)
+                    && (canMoveTop(top) && canMoveBottom(bottom)) -> '|'
 
             (canMoveLeft(left, strict = true) || canMoveRight(right, strict = true))
                     && !canMoveTop(top)
                     && !canMoveBottom(bottom) -> '-'
 
-            !canMoveTop(top) &&
-                    !canMoveBottom(bottom) &&
-                    (canMoveLeft(left) && canMoveRight(right)) -> '-'
+            !canMoveTop(top)
+                    && !canMoveBottom(bottom)
+                    && (canMoveLeft(left) && canMoveRight(right)) -> '-'
 
 
             else -> cur
