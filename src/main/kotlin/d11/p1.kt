@@ -2,24 +2,61 @@ package d11
 
 import readAsInput
 
-sealed class Expression(private val act: (Long) -> Long) {
+sealed class Expression(
+    private val act: (Long) -> Long,
+    private val rev: (LongRange) -> List<LongRange>
+) {
     operator fun invoke(acc: Long): Long = act(acc)
+    fun reverse(acc: LongRange): List<LongRange> = rev(acc)
 
-    data class Addition(val value: Long) : Expression({
-        it + value
-    })
+    data class Addition(val value: Long) : Expression(
+        act = { it + value },
+        rev = { listOf((it.first - value)..(it.last - value)) },
+    )
 
-    data class Subtraction(val value: Long) : Expression({
-        value - it
-    })
+    data class Subtraction(val value: Long) : Expression(
+        act = { value - it },
+        rev = { listOf((value - it.last)..(value - it.first)) },
+    )
 
-    data class Greater(val base: Expression, val gate: Long) : Expression({
-        if (it > gate) base(it) else it
-    })
+    data class Greater(val base: Expression, val gate: Long) : Expression(
+        act = { if (it > gate) base(it) else it },
+        rev = {
+            buildList {
+                val r = base.reverse(it).single()
+                if (r.first > gate) {
+                    add(r)
+                } else if (r.last > gate) {
+                    add(gate + 1..r.last)
+                }
+                if (it.last <= gate) {
+                    add(it)
+                } else if (it.first <= gate) {
+                    add(it.first..gate)
+                }
+            }
+        },
+    )
 
-    data class Lesser(val base: Expression, val gate: Long) : Expression({
-        if (it < gate) base(it) else it
-    })
+
+    data class Lesser(val base: Expression, val gate: Long) : Expression(
+        act = { if (it < gate) base(it) else it },
+        rev = {
+            buildList {
+                val r = base.reverse(it).single()
+                if (r.last < gate) {
+                    add(r)
+                } else if (r.first < gate) {
+                    add(r.first..<gate)
+                }
+                if (it.first >= gate) {
+                    add(it)
+                } else if (it.last >= gate) {
+                    add(gate..it.last)
+                }
+            }
+        },
+    )
 }
 
 fun MatchResult.toExpression(base: (value: Long) -> Expression): Expression {
